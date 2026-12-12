@@ -12,9 +12,9 @@ noncomputable section
 
 namespace HalfLine
 
-local notation "vol" => (volume : Measure ℝ)
-local notation "volPair" => (Measure.prod vol vol)
-local notation "Op" => (CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert)
+private abbrev vol : Measure ℝ := volume
+private abbrev volPair : Measure (ℝ × ℝ) := Measure.prod vol vol
+private abbrev Op := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert
 
 private theorem compression {a m N P : ℝ} (hNP : N ≤ P)
     (hP : MemLp (cornerKernel a m P) 2 volPair)
