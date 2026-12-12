@@ -24,6 +24,30 @@
           "value": "它将有一条无限长边的算子刻画为有限压缩的迹范数极限。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero short length gives an empty support and zero operators. Equal finite side lengths are included, and the projection comparison permits equal cutoffs.",
+        "correspondence": {
+          "conclusion": "The half-line and finite operators are represented and trace class, the differences are trace class and tend to zero in trace norm, and the finite norms increase to the full limiting norm.",
+          "correspondence": "The two kernel orientations are realized by one universally quantified flag. The two at-top limits respectively send the difference norm to zero and the finite norm to the half-line norm.",
+          "definitions": "The target uses the signed complex Cauchy kernel on the open rectangle, Lebesgue zero extension and the variational form of the full trace norm.",
+          "hypotheses": "The shift is positive and the fixed short length is finite and nonnegative. Real cutoffs start at that length and retain the chosen input-output orientation.",
+          "reviewer": "site-review-O_uKrSqfqMD3fq9J9HYSADPDzZVgj9NtDxYx04J0yAU",
+          "scope": "This registration covers the independently answerable fixed-short-side limit in the original first checklist item. The same thread also asks for a logarithmic error bound, thin-side estimates and endpoint normalization.",
+          "source_statement": "The first checklist item explicitly includes the half-line limit when the shorter side stays finite. The reply states convergence in full trace norm and convergence of the increasing finite norms."
+        },
+        "dependencies": "The written proof uses the rotated rank-one integral to identify the kernels and control the tail. Orthogonal projection contractivity and the reverse triangle inequality give the scalar claims.",
+        "domains": "The common space is the complex Lebesgue space of square-integrable functions on the real line. Lengths and the shift are real and the half-line support is an unbounded interval.",
+        "evidence": {
+          "audit_sha256": "a8d999f67b005580f86736b84ea1906432e137c4e2fe87bf85ff25514a60bd6f",
+          "owner_pull_request": 3,
+          "proposal_sha256": "b1da9eab891976643324a3a894ba3d2f5e03515da6c05b078fd3d61f080d70b8"
+        },
+        "nonvacuity": "Positive shifts, positive short lengths and all larger real cutoffs occur. Kernel representation against all test vectors uniquely fixes each relevant operator and prevents arbitrary choices of norms.",
+        "preparer": "site-publication-86a8bf02a075916c1ce0acb78c55d296a30bf86d",
+        "reviewer": "site-review-O_uKrSqfqMD3fq9J9HYSADPDzZVgj9NtDxYx04J0yAU",
+        "source_sha256": "ba4afca262e704b168e897970b2d07a4c759f5e7315dd4abf1cf337ed6b6f0e2",
+        "target_digest": "f03e74b304b2d4ad3476151b5793bd6df229d4cdf4d0ad29958db3102c13008a"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "86a8bf02a075916c1ce0acb78c55d296a30bf86d",
         "sha256": "ba4afca262e704b168e897970b2d07a4c759f5e7315dd4abf1cf337ed6b6f0e2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f03e74b304b2d4ad3476151b5793bd6df229d4cdf4d0ad29958db3102c13008a"
     }
   }
