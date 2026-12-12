@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-090527-79D3-CauchyCornerTraceNormLimitForOneInfiniteSide",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that $C_\\infty$ is trace class and that $\\|C_\\infty-C_N\\|_1\\to0$ as $N\\to\\infty$. Show that the full trace norms $\\|C_N\\|_1$ increase to $\\|C_\\infty\\|_1$.",
+          "title": "Trace-norm convergence of Cauchy corners to a half-line side",
+          "value": "It identifies the infinite-side operator as a trace-norm limit of finite compressions."
+        },
+        "zh": {
+          "statement": "证明 $C_\\infty$ 属于迹类，且当 $N\\to\\infty$ 时 $\\|C_\\infty-C_N\\|_1\\to0$。证明完整迹范数 $\\|C_N\\|_1$ 单调趋于 $\\|C_\\infty\\|_1$。",
+          "title": "柯西角算子在长边趋于半直线时的迹范数收敛",
+          "value": "它将有一条无限长边的算子刻画为有限压缩的迹范数极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "loning"
+        ],
+        "locator": "First checklist item, the half-line limit with the shorter side fixed. 核对清单第一项，固定短边的半直线极限。",
+        "path": "README.md",
+        "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The rotated integral and the longer interval, followed by the final paragraph of The square and compression. The estimate on a tail starting at the truncation gives convergence in trace norm. loning 在同一议题的后续评论中给出了书面证明。旋转积分与长区间一节，以及方形与压缩一节的末段。从截断点起的尾项估计给出迹范数收敛。",
+        "revision": "2899011d95f77b8381987d739176e5ccdb4c810d",
+        "sha256": "329b811af59265be7b5a914b216efbf190c7ee1d981d1fbcef46d0d356661413"
+      },
+      "state": "preparing",
+      "target_digest": "1c4c2924bcbd36e8997d6e00b192d2d2e7ab4221b2c4dbbdc8257d4dbe496ad0"
+    }
+  }
 }
