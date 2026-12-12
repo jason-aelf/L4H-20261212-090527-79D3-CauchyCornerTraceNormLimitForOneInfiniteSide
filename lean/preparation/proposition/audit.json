@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inclusive bound admits zero shorter length and the finite square at the first truncation.",
+      "clause": "parameters",
+      "conclusion": "Each admissible shift and short length require a limit and one finite family for each fixed orientation.",
+      "definitions": "The shift is the positive real scalar in the denominator and the short length is the finite minimum of the two interval lengths.",
+      "dependencies": "The parameter roles agree with issue body lines one and three and written proof lines five through eleven.",
+      "hypotheses": "The outer implication imposes a strictly positive shift and a nonnegative short length. The truncation bound is imposed in the body.",
+      "nonvacuity": "The unit shift and unit shorter length admit every real finite truncation at or above that shorter length.",
+      "quantifiers": "The shift, short length and Boolean orientation are universally quantified before the operator witnesses.",
+      "scope_and_credit": "Loning fixes the shorter side in checklist item one. The same parameters determine the finite and limiting kernels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero short length gives empty support. Omitting finite endpoints agrees with their Lebesgue nullity.",
+      "clause": "kernel_and_pairing",
+      "conclusion": "The finite and half-line kernels share the same real shift, minus sign, imaginary unit, sum of coordinates and reciprocal.",
+      "definitions": "Nested indicators supply zero extension. The inner integral applies the kernel to the input test, and the outer integral conjugates the output test.",
+      "dependencies": "Target lines six through fifteen specify the ambient space and pairing. The source model and transpose paragraph give the same conventions.",
+      "hypotheses": "Both supports are open intervals with a positive shift and a finite nonnegative shorter length.",
+      "nonvacuity": "With positive lengths the reciprocal is nonzero on a positive-measure rectangle, and all test pairings determine the represented operator.",
+      "quantifiers": "The one universally chosen Boolean determines the role of the shorter coordinate for the entire family.",
+      "scope_and_credit": "Loning’s written proof specifies zero extension and the transpose in the model and dilation sections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the shorter interval is empty, the zero operator represents the kernel and all trace sums vanish.",
+      "clause": "half_line_trace_class",
+      "conclusion": "The operator has the specified half-line kernel and belongs to the trace class.",
+      "definitions": "The absent endpoint selects the positive half-line. Bounded finite sums over paired orthonormal systems express trace class and their supremum gives the full trace norm.",
+      "dependencies": "The rotated integral gives trace class at zero threshold for an infinite longer side and the source identifies its kernel by density.",
+      "hypotheses": "The shorter interval is finite, the shift is positive and the orientation is fixed.",
+      "nonvacuity": "At positive shorter length the kernel is nonzero. Testing all pairs excludes an arbitrary zero representative.",
+      "quantifiers": "For every allowed shift, short length and orientation one limiting operator exists on the common Hilbert space.",
+      "scope_and_credit": "The infinite longer side is expressly included in loning’s first checklist item. The subsequent proof supplies trace-class membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lower index the two finite lengths can coincide. The empty short interval yields zero operators.",
+      "clause": "finite_truncations",
+      "conclusion": "Every admissible finite corner has the specified kernel and belongs to trace class, as does its difference from the limit.",
+      "definitions": "A finite endpoint tag gives the open finite interval. The operator difference subtracts its kernel representative from the half-line representative.",
+      "dependencies": "The written proof uses the rotated integral for the finite rectangle and for the complementary tail, with transpose for the second orientation.",
+      "hypotheses": "The shift, shorter interval and orientation are fixed. Finite truncations begin at the shorter length.",
+      "nonvacuity": "Test pairings determine each finite witness on the entire real tail used in the limits.",
+      "quantifiers": "One family assigns an operator to each real finite truncation, with the obligations holding for every index at or above the shorter length.",
+      "scope_and_credit": "The finite and difference trace-class requirements express what is needed for the two full trace norms in loning’s convergence paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty shorter interval the difference vanishes. At a finite truncation the omitted endpoint is a null set.",
+      "clause": "difference_convergence",
+      "conclusion": "The full trace norm of the half-line operator minus its finite truncation tends to zero.",
+      "definitions": "The norm uses the supremum of absolute paired matrix-entry sums, which gives the full trace norm on trace-class operators.",
+      "dependencies": "The paper bounds the tail by the square root of pi times the shorter length divided by the sum of the shift and the truncation length.",
+      "hypotheses": "Each sufficiently large truncation is admissible and its difference from the limit is trace class.",
+      "nonvacuity": "Every sufficiently large finite index has a prescribed kernel representative. Values below the shorter length do not affect the limit.",
+      "quantifiers": "The real truncation length tends to positive infinity for each fixed shift, shorter length and orientation.",
+      "scope_and_credit": "The final paragraph of The square and compression expressly states difference convergence for the original fixed-short-side question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal truncation lengths give equality, and zero shorter length gives a constant zero norm.",
+      "clause": "norm_monotonicity",
+      "conclusion": "The norm at the smaller truncation is at most the norm at the larger truncation.",
+      "definitions": "Both quantities are full trace norms of zero-extended finite corner operators on the same Hilbert space.",
+      "dependencies": "The source applies trace-ideal contraction under orthogonal projection on the input or output side where the longer interval lies.",
+      "hypotheses": "The finite intervals are nested and both operators use the same shift, short interval and orientation.",
+      "nonvacuity": "Both sides of the comparison are prescribed by their kernel pairings for all admissible indices.",
+      "quantifiers": "The comparison holds for every ordered pair of finite real truncations above the fixed shorter length.",
+      "scope_and_credit": "Loning states this monotonicity in the final paragraph of The square and compression as part of the requested half-line limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero shorter length all eventual finite norms and the half-line norm equal zero.",
+      "clause": "norm_limit",
+      "conclusion": "The scalar limit of the full trace norms of the finite corners equals the full trace norm of the half-line corner.",
+      "definitions": "Finite and half-line norms use the same full trace norm on the common complex Hilbert space.",
+      "dependencies": "The written proof identifies the norm limit in its compression paragraph. The reverse triangle inequality applies to its trace-norm convergence.",
+      "hypotheses": "The operators are trace class and the norm of their difference tends to zero along the same real filter.",
+      "nonvacuity": "The kernel pairings determine both the limit operator and the finite operators at every sufficiently large index.",
+      "quantifiers": "The finite real truncation index tends to positive infinity for each choice of shift, shorter length and orientation.",
+      "scope_and_credit": "The conclusion closes the fixed-short-side subquestion stated by loning in checklist item one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ece54a7db5161b84637f5debf6a8d9bab66118039473a692aa71d05fe71511d",
+  "repository": "lean4human/L4H-20261212-090527-79D3-CauchyCornerTraceNormLimitForOneInfiniteSide",
+  "reviewer_operation": "site-review-x1gvDkfxRjWR1ynZXFzvD27QMgw1XlHcy6p_JbZKChY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening model of Books issue 10057 specifies the rectangular Cauchy kernel and the first checklist item explicitly asks for the half-line limit with the shorter side fixed. The original author’s written proof specifies zero extension and the transpose, proves trace class for the corners and the tail, and states convergence and monotonicity in the final paragraph of The square and compression. The frozen manuscript and Lean target capture these obligations.",
+  "source_digest": "9c0a818242f8a97b52a9f5ea689c3d2458aba7e07e0b3b3f75061090ce9fada6",
+  "target_id": "proposition"
+}
