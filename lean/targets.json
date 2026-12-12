@@ -24,6 +24,30 @@
           "value": "它将有一条无限长边的算子刻画为有限压缩的迹范数极限。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero shorter length gives an empty rectangle and zero operators. Equal finite lengths give the square in either orientation. Open finite endpoints agree with the null-set convention in the paper.",
+        "correspondence": {
+          "conclusion": "The half-line corner, the finite corners, and their differences are trace class. The differences tend to zero in full trace norm. The finite full trace norms are nondecreasing and tend to the full trace norm of the half-line corner.",
+          "correspondence": "The model specifies the same open intervals and coordinate roles. The rotated rank-one integral gives trace class and controls the tail. The compression paragraph gives monotonicity and the norm limit.",
+          "definitions": "Use complex Lebesgue square-integrable functions on the real line, the zero-extended rectangular kernel, its sesquilinear pairing, and the finite orthonormal sum characterization of the full trace norm.",
+          "hypotheses": "The real shift is strictly positive and the fixed shorter length is finite and nonnegative. Each finite truncation is at least the shorter length. One orientation is used for the entire family.",
+          "reviewer": "site-review-x1gvDkfxRjWR1ynZXFzvD27QMgw1XlHcy6p_JbZKChY",
+          "scope": "This is the fixed-short-side half-line subquestion explicitly included in checklist item one. The uniform logarithmic law, thin-side laws and endpoint normalization have their own source coordinates.",
+          "source_statement": "The opening model and first checklist item of Books issue 10057 ask for the half-line limit with the shorter side fixed. The author states the operator convergence and norm convergence in the final paragraph of The square and compression."
+        },
+        "dependencies": "The target imports Mathlib and defines the kernel, pairing and full trace norm locally. Loning’s written proof uses the rotated integral and orthogonal projection compression.",
+        "domains": "The shift, short length and finite truncation lengths are real. The Hilbert space has complex scalars and uses Lebesgue measure on the real line. Both coordinate orientations are included.",
+        "evidence": {
+          "audit_sha256": "b322312e9ffbacb5bd72252df410db8fefe2259315b30dacb4ad6f598e257a3b",
+          "owner_pull_request": 2,
+          "proposal_sha256": "7ece54a7db5161b84637f5debf6a8d9bab66118039473a692aa71d05fe71511d"
+        },
+        "nonvacuity": "A positive shift and a positive finite short length give nonzero kernels on rectangles of positive measure. Equality of all test pairings fixes the corresponding operators for all admissible truncations.",
+        "preparer": "site-publication-03ad9d068f9d63d56bc7ab51977a85d542221902",
+        "reviewer": "site-review-x1gvDkfxRjWR1ynZXFzvD27QMgw1XlHcy6p_JbZKChY",
+        "source_sha256": "9c0a818242f8a97b52a9f5ea689c3d2458aba7e07e0b3b3f75061090ce9fada6",
+        "target_digest": "188518a4277cfe938b32076240b2c2b36de82c5a604865e3458e6fbbd08c2ef6"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "03ad9d068f9d63d56bc7ab51977a85d542221902",
         "sha256": "9c0a818242f8a97b52a9f5ea689c3d2458aba7e07e0b3b3f75061090ce9fada6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "188518a4277cfe938b32076240b2c2b36de82c5a604865e3458e6fbbd08c2ef6"
     }
   }
