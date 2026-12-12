@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero short length is admitted. Equality between the short length and finite cutoff is admitted as the square.",
+      "clause": "parameters",
+      "conclusion": "The declared operators and all conclusions are obtained separately for every allowed shift, short length and fixed orientation.",
+      "definitions": "The shift is the real part of the kernel denominator, and the short length is the minimum of the original two side lengths.",
+      "dependencies": "The domains are provided by the issue opening and the written Model section. The positive shift prevents any real-coordinate pole.",
+      "hypotheses": "The denominator has strictly positive real part. The short length can be zero and is finite because it is real. Each active cutoff is at least the short length.",
+      "nonvacuity": "Positive shifts and positive finite short lengths occur, and an unbounded set of cutoffs is allowed for each such choice.",
+      "quantifiers": "The shift and shorter length are universally quantified real numbers, and both fixed choices of short side are covered.",
+      "scope_and_credit": "The opening of issue 10057 introduces the Cauchy corner, and the Model section of the written answer specifies its zero extension and trace norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty short interval makes the kernel zero on the whole product space, and changes on any finite endpoints are Lebesgue null.",
+      "clause": "kernel_and_pairing",
+      "conclusion": "The kernel representation pairs the output test vector against the continuous linear operator applied to the input, giving the prescribed iterated integral.",
+      "definitions": "The indicators zero the reciprocal Cauchy kernel off the rectangle, including finite endpoints. The first spatial coordinate is output, and conjugation occurs on the output test vector.",
+      "dependencies": "The written Model section supplies the common Lebesgue space and the inner-product convention. Its transpose step preserves the scalar kernel while exchanging the two sides.",
+      "hypotheses": "The positive shift controls the denominator. With one finite side, the squared kernel is integrable over the rectangle even when the other interval is a half-line.",
+      "nonvacuity": "For a positive short length an allowed rectangle can have positive measure, and equality for all pairs of test vectors identifies a unique bounded operator.",
+      "quantifiers": "The orientation is fixed for every input and output test vector and for the finite and half-line intervals in one family.",
+      "scope_and_credit": "The opening of issue 10057 introduces the Cauchy corner, and the Model section of the written answer specifies its zero extension and trace norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero short length the represented operator is zero. Both orientations have the same trace-class conclusion by transpose.",
+      "clause": "half_line_trace_class",
+      "conclusion": "The limit operator both represents the half-line kernel and is trace class, matching the first conclusion of the frozen statement.",
+      "definitions": "The infinite long interval is the open positive half-line. Trace class is expressed by bounded finite sums of absolute matrix elements over pairs of orthonormal families.",
+      "dependencies": "The written rotated integral gives trace class for the full half-line corner. The finite orthonormal-family characterization gives its full trace norm.",
+      "hypotheses": "The short length is finite and nonnegative, and the shift is positive. These are the assumptions of the written half-line trace-class assertion.",
+      "nonvacuity": "When the shorter length is positive, this obligation applies to a nonzero integral kernel on an unbounded rectangle of finite width.",
+      "quantifiers": "For each allowed shift, short length and orientation, the limit witness is one continuous complex-linear operator on the common space.",
+      "scope_and_credit": "Loning asks for this limit in the first checklist item of issue 10057 and proves it in the rotated integral and compression sections of the subsequent comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square cutoff is included. The endpoint where a finite and tail interval meet is null. The unconstrained lower cutoffs are eventually irrelevant.",
+      "clause": "finite_truncations",
+      "conclusion": "Each finite witness represents the proper finite rectangle, and both the finite operator and its difference from the limit are trace class.",
+      "definitions": "The finite kernel uses the same shift and orientation as the limit. The difference is a bounded operator on the same complex Lebesgue space.",
+      "dependencies": "The written answer establishes trace class for allowed rectangles and for every tail beyond a finite cutoff, with the transpose argument covering either orientation.",
+      "hypotheses": "For every active cutoff, the finite long interval is an initial subinterval of the half-line. The short interval stays fixed.",
+      "nonvacuity": "There are arbitrarily large allowed cutoffs. A family of zero operators cannot represent the finite kernels when the shorter length is positive.",
+      "quantifiers": "One function supplies the finite witnesses, and every real cutoff at least the short length must obey the representation and trace-class conditions.",
+      "scope_and_credit": "Loning asks for this limit in the first checklist item of issue 10057 and proves it in the rotated integral and compression sections of the subsequent comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty short interval the norm difference is zero everywhere in the admissible tail. Reversing the subtraction would have the same norm.",
+      "clause": "difference_convergence",
+      "conclusion": "The full trace norm of the limit minus the finite truncation tends to zero, in the direction and topology stated in the written answer.",
+      "definitions": "The full trace norm of the difference is the supremum of the trace sums for that difference operator on the common space.",
+      "dependencies": "The written rotated integral gives a tail bound that tends to zero for fixed short length. The final compression paragraph identifies this tail as the difference.",
+      "hypotheses": "For all sufficiently large cutoffs the finite witness is a truncation of the same half-line operator and its difference from the limit is trace class.",
+      "nonvacuity": "The filter at positive infinity on the real line is nontrivial and eventually satisfies the lower bound for the cutoff.",
+      "quantifiers": "The real cutoff tends to positive infinity with the same positive shift, finite short length and orientation held fixed.",
+      "scope_and_credit": "Loning asks for this limit in the first checklist item of issue 10057 and proves it in the rotated integral and compression sections of the subsequent comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal cutoffs are allowed. The empty short side has constant zero norms, which satisfy the same weak inequalities.",
+      "clause": "norm_monotonicity",
+      "conclusion": "The smaller cutoff has full trace norm at most that of the larger cutoff, which is monotonicity in the nondecreasing sense.",
+      "definitions": "Finite full trace norms use the same supremum of trace sums in both terms. In a fixed orientation the smaller rectangle is a compression of the larger one.",
+      "dependencies": "The written compression paragraph invokes contractivity under orthogonal projection on the appropriate input or output side.",
+      "hypotheses": "The smaller long interval is nested inside the larger one, while the shift, short interval, orientation and common Hilbert space are fixed.",
+      "nonvacuity": "There are distinct admissible ordered cutoffs for every short length, so the assertion includes comparisons of distinct nonempty rectangles for positive short lengths.",
+      "quantifiers": "The comparison is universal over ordered real cutoff pairs whose smaller cutoff is at least the fixed short length.",
+      "scope_and_credit": "Loning asks for this limit in the first checklist item of issue 10057 and proves it in the rotated integral and compression sections of the subsequent comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero short length the limiting norm and the eventual finite norms are all zero. The square cutoff affects neither this limit nor its direction.",
+      "clause": "norm_limit",
+      "conclusion": "The finite full trace norms tend to the full trace norm of the half-line corner. With the prior monotonicity clause this gives increasing convergence.",
+      "definitions": "The limit of the real-valued full trace norms is evaluated on the same trace-class half-line witness as in the operator convergence clause.",
+      "dependencies": "The written compression paragraph identifies the norm limit. It also follows from the trace-ideal norm triangle inequality and the tail convergence already stated.",
+      "hypotheses": "The finite and limit operators, and their differences on admissible cutoffs, are trace class so all the displayed norms are finite.",
+      "nonvacuity": "When the short length is positive, the limit operator has a nonzero kernel, so this clause compares the finite norms with a nonzero limiting full trace norm.",
+      "quantifiers": "The finite-cutoff family converges as the real cutoff goes to positive infinity for each fixed shift, short length and orientation.",
+      "scope_and_credit": "Loning asks for this limit in the first checklist item of issue 10057 and proves it in the rotated integral and compression sections of the subsequent comment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0594cff33c149a43ff8fb604116bb8f5d2ba05c65fa075e1d368fc773c8ed46",
+  "repository": "lean4human/L4H-20261212-090527-79D3-CauchyCornerTraceNormLimitForOneInfiniteSide",
+  "reviewer_operation": "site-review-nClEsk8HfgPBEB5twaj4Eb7PQyL3XNzQ8B-bu5bxjl0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening and first checklist item of issue 10057 identify the rectangular Cauchy kernel and explicitly ask for the half-line limit with finite short side. The subsequent answer by loning fixes the common Lebesgue space and full trace norm, gives trace class and tail convergence, and explicitly states the monotonicity and norm limit. The source statement, assumptions and every conjunct of the frozen target are covered by the clause map for this fixed-short-side subquestion.",
+  "source_digest": "329b811af59265be7b5a914b216efbf190c7ee1d981d1fbcef46d0d356661413",
+  "target_id": "proposition"
+}

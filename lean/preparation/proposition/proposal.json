@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix $a>0$ and a finite length $m\\ge 0$. For $N\\ge m$, use the rectangular kernel $[a-i(u+v)]^{-1}$ on $(0,m)\\times(0,N)$ or on its transpose, with the same orientation throughout.",
+      "id": "parameters",
+      "lean_fragment": "∀ (a m : ℝ) (shortOutput : Bool), 0 < a → 0 ≤ m →\n    ∃ (limit : CauchyCornerOperator) (finite : ℝ → CauchyCornerOperator),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N\\ge m$, use the rectangular kernel $[a-i(u+v)]^{-1}$ on $(0,m)\\times(0,N)$ or on its transpose, with the same orientation throughout. Denote the zero-extended operator on complex $L^2(\\mathbb R)$ by $C_N$, and use $C_\\infty$ when the longer interval is $(0,\\infty)$.",
+      "id": "kernel_and_pairing",
+      "lean_fragment": "noncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyRectangleKernel (a : ℝ) (left right : Set ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle left right\n    (fun u v => ((a : ℂ) - Complex.I * ((u : ℂ) + (v : ℂ)))⁻¹)\n\ndef cauchyLongInterval : Option ℝ → Set ℝ\n  | some b => Ioo 0 b\n  | none => Ioi 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $C_\\infty$ is trace class",
+      "id": "half_line_trace_class",
+      "lean_fragment": "∃ (limit : CauchyCornerOperator) (finite : ℝ → CauchyCornerOperator),\n      cauchyRepresents (cauchyCornerKernel a m none shortOutput) limit ∧\n        cauchyIsTraceClass limit ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N\\ge m$, use the rectangular kernel $[a-i(u+v)]^{-1}$ on $(0,m)\\times(0,N)$ or on its transpose, with the same orientation throughout. Denote the zero-extended operator on complex $L^2(\\mathbb R)$ by $C_N$, and use $C_\\infty$ when the longer interval is $(0,\\infty)$.",
+      "id": "finite_truncations",
+      "lean_fragment": "(∀ N : ℝ, m ≤ N →\n          cauchyRepresents (cauchyCornerKernel a m (some N) shortOutput) (finite N) ∧\n            cauchyIsTraceClass (finite N) ∧ cauchyIsTraceClass (limit - finite N)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $C_\\infty$ is trace class and that $\\|C_\\infty-C_N\\|_1\\to0$ as $N\\to\\infty$",
+      "id": "difference_convergence",
+      "lean_fragment": "Tendsto (fun N => cauchyFullTraceNorm (limit - finite N)) atTop (𝓝 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the full trace norms $\\|C_N\\|_1$ increase to $\\|C_\\infty\\|_1$.",
+      "id": "norm_monotonicity",
+      "lean_fragment": "(∀ N P : ℝ, m ≤ N → N ≤ P →\n          cauchyFullTraceNorm (finite N) ≤ cauchyFullTraceNorm (finite P)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the full trace norms $\\|C_N\\|_1$ increase to $\\|C_\\infty\\|_1$.",
+      "id": "norm_limit",
+      "lean_fragment": "Tendsto (fun N => cauchyFullTraceNorm (finite N)) atTop\n          (𝓝 (cauchyFullTraceNorm limit))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2899011d95f77b8381987d739176e5ccdb4c810d",
+  "reading": {
+    "en": {
+      "contribution": "The result identifies the half-line corner as the trace-norm limit of its finite truncations. The full trace norms form a nondecreasing family and converge to the full trace norm of the half-line corner.",
+      "credit": "Loning posed the fixed-short-side half-line limit in the first checklist item of Trureturing Books issue 10057 and supplied the written proof in a subsequent comment in that thread.",
+      "motivation": "When one side of a rectangular Cauchy corner grows and the shorter side stays fixed, the limiting operator still has summable singular values. The question asks how the finite corners approach this half-line operator.",
+      "statement": "Prove that $C_\\infty$ is trace class and that $\\|C_\\infty-C_N\\|_1\\to0$ as $N\\to\\infty$. Show that the full trace norms $\\|C_N\\|_1$ increase to $\\|C_\\infty\\|_1$.",
+      "title": "Trace-norm convergence of Cauchy corners to a half-line side"
+    },
+    "zh": {
+      "contribution": "半直线角算子是有限截断在迹范数下的极限。有限截断的完整迹范数随长边单调不减，并趋于半直线角算子的完整迹范数。",
+      "credit": "原提问者 loning 在 Trureturing Books 第 10057 号议题的核对清单第一项提出固定短边的半直线极限，随后在同一议题的评论中给出书面证明。",
+      "motivation": "将矩形柯西角算子的短边固定、长边延长到半直线时，极限算子的奇异值仍然可求和。原问题要求确定有限截断如何趋于这个极限算子。",
+      "statement": "证明 $C_\\infty$ 属于迹类，且当 $N\\to\\infty$ 时 $\\|C_\\infty-C_N\\|_1\\to0$。证明完整迹范数 $\\|C_N\\|_1$ 单调趋于 $\\|C_\\infty\\|_1$。",
+      "title": "柯西角算子在长边趋于半直线时的迹范数收敛"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-090527-79D3-CauchyCornerTraceNormLimitForOneInfiniteSide",
+  "review_scope": {
+    "boundary_cases": "When the shorter length is zero, the short interval is empty and each represented operator and its differences are zero. A cutoff equal to the short length gives the square. Values below the short length are arbitrary and have no effect on the limits at positive infinity.",
+    "correspondence": {
+      "conclusion": "The half-line and allowed finite operators represent the specified kernels. They and the half-line differences have finite full trace norm. Increasing the finite length increases the finite norms in the weak sense, the difference norms tend to zero, and the finite norms converge to the full trace norm of the half-line operator.",
+      "correspondence": "The written answer gives the half-line model and the trace-class tail bound in the rotated integral section. Its compression paragraph explicitly identifies the difference with the tail and gives nondecreasing norms and convergence. Its transpose argument justifies either fixed orientation.",
+      "definitions": "The target uses a complex Lebesgue square-integrable space over the real line, continuous complex-linear operators, and the integral pairing with conjugation on the output test function. Indicators give the zero-extended rectangle. Bounded finite sums of absolute matrix elements over two orthonormal families characterize trace class, and their supremum is the full trace norm.",
+      "hypotheses": "The real shift is strictly positive and the real shorter length is finite and nonnegative. Each finite truncation has real length at least the short length. One Boolean fixes the side carrying the short interval for the half-line operator and all its truncations.",
+      "reviewer": "site-review-nClEsk8HfgPBEB5twaj4Eb7PQyL3XNzQ8B-bu5bxjl0",
+      "scope": "The target covers the expressly requested fixed-short-side limit within the first checklist item. The uniform logarithmic estimate is the other clause in that item. The thin-side laws and the endpoint normalization are separate requests in the same issue.",
+      "source_statement": "The first checklist item of issue 10057 expressly asks for the half-line limit with the shorter length held finite. The original issue introduces the kernel and both side lengths, and the subsequent written answer specifies trace-norm convergence of the zero-extended truncations."
+    },
+    "dependencies": "The correspondence uses the standard orthonormal-family characterization of full trace norm and the Lebesgue integral pairing. The source proof identifies the trace-class tail via its rotated rank-one integral and compares the truncations by orthogonal compression.",
+    "domains": "All distances and finite cutoffs are real. Finite intervals are open, the half-line consists of positive reals, and the operators act on the same complex Lebesgue space after restriction and zero extension.",
+    "nonvacuity": "For any strictly positive shift and any strictly positive finite short length there are arbitrarily large cutoffs and the exact kernel is nonzero on rectangles of positive measure. The universal pairing condition fixes the represented operators.",
+    "preparer": "site-publication-2899011d95f77b8381987d739176e5ccdb4c810d",
+    "reviewer": "site-review-nClEsk8HfgPBEB5twaj4Eb7PQyL3XNzQ8B-bu5bxjl0",
+    "source_sha256": "329b811af59265be7b5a914b216efbf190c7ee1d981d1fbcef46d0d356661413",
+    "target_digest": "1c4c2924bcbd36e8997d6e00b192d2d2e7ab4221b2c4dbbdc8257d4dbe496ad0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "loning"
+    ],
+    "locator": "First checklist item, the half-line limit with the shorter side fixed. 核对清单第一项，固定短边的半直线极限。",
+    "path": "README.md",
+    "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The rotated integral and the longer interval, followed by the final paragraph of The square and compression. The estimate on a tail starting at the truncation gives convergence in trace norm. loning 在同一议题的后续评论中给出了书面证明。旋转积分与长区间一节，以及方形与压缩一节的末段。从截断点起的尾项估计给出迹范数收敛。",
+    "revision": "2899011d95f77b8381987d739176e5ccdb4c810d",
+    "sha256": "329b811af59265be7b5a914b216efbf190c7ee1d981d1fbcef46d0d356661413"
+  },
+  "source_digest": "329b811af59265be7b5a914b216efbf190c7ee1d981d1fbcef46d0d356661413",
+  "sources": {
+    "README.md": {
+      "sha256": "329b811af59265be7b5a914b216efbf190c7ee1d981d1fbcef46d0d356661413"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set Filter\nopen scoped BigOperators ENNReal\n\nabbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g\n\ndef cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyRectangleKernel (a : ℝ) (left right : Set ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle left right\n    (fun u v => ((a : ℂ) - Complex.I * ((u : ℂ) + (v : ℂ)))⁻¹)\n\ndef cauchyLongInterval : Option ℝ → Set ℝ\n  | some b => Ioo 0 b\n  | none => Ioi 0\n\ndef cauchyLengthAtLeast (m : ℝ) : Option ℝ → Prop\n  | some b => m ≤ b\n  | none => True\n\nnoncomputable def cauchyCornerKernel (a m : ℝ) (long : Option ℝ)\n    (shortOutput : Bool) : ℝ → ℝ → ℂ :=\n  if shortOutput then cauchyRectangleKernel a (Ioo 0 m) (cauchyLongInterval long)\n  else cauchyRectangleKernel a (cauchyLongInterval long) (Ioo 0 m)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a m : ℝ) (shortOutput : Bool), 0 < a → 0 ≤ m →\n    ∃ (limit : CauchyCornerOperator) (finite : ℝ → CauchyCornerOperator),\n      cauchyRepresents (cauchyCornerKernel a m none shortOutput) limit ∧\n        cauchyIsTraceClass limit ∧\n        (∀ N : ℝ, m ≤ N →\n          cauchyRepresents (cauchyCornerKernel a m (some N) shortOutput) (finite N) ∧\n            cauchyIsTraceClass (finite N) ∧ cauchyIsTraceClass (limit - finite N)) ∧\n        (∀ N P : ℝ, m ≤ N → N ≤ P →\n          cauchyFullTraceNorm (finite N) ≤ cauchyFullTraceNorm (finite P)) ∧\n        Tendsto (fun N => cauchyFullTraceNorm (limit - finite N)) atTop (𝓝 0) ∧\n        Tendsto (fun N => cauchyFullTraceNorm (finite N)) atTop\n          (𝓝 (cauchyFullTraceNorm limit))\n",
+    "state": "preparing",
+    "target_digest": "1c4c2924bcbd36e8997d6e00b192d2d2e7ab4221b2c4dbbdc8257d4dbe496ad0"
+  },
+  "target_id": "proposition"
+}
