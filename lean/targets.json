@@ -24,6 +24,30 @@
           "value": "它将有一条无限长边的算子刻画为有限压缩的迹范数极限。"
         }
       },
+      "review": {
+        "boundary_cases": "When the shorter length is zero, the short interval is empty and each represented operator and its differences are zero. A cutoff equal to the short length gives the square. Values below the short length are arbitrary and have no effect on the limits at positive infinity.",
+        "correspondence": {
+          "conclusion": "The half-line and allowed finite operators represent the specified kernels. They and the half-line differences have finite full trace norm. Increasing the finite length increases the finite norms in the weak sense, the difference norms tend to zero, and the finite norms converge to the full trace norm of the half-line operator.",
+          "correspondence": "The written answer gives the half-line model and the trace-class tail bound in the rotated integral section. Its compression paragraph explicitly identifies the difference with the tail and gives nondecreasing norms and convergence. Its transpose argument justifies either fixed orientation.",
+          "definitions": "The target uses a complex Lebesgue square-integrable space over the real line, continuous complex-linear operators, and the integral pairing with conjugation on the output test function. Indicators give the zero-extended rectangle. Bounded finite sums of absolute matrix elements over two orthonormal families characterize trace class, and their supremum is the full trace norm.",
+          "hypotheses": "The real shift is strictly positive and the real shorter length is finite and nonnegative. Each finite truncation has real length at least the short length. One Boolean fixes the side carrying the short interval for the half-line operator and all its truncations.",
+          "reviewer": "site-review-nClEsk8HfgPBEB5twaj4Eb7PQyL3XNzQ8B-bu5bxjl0",
+          "scope": "The target covers the expressly requested fixed-short-side limit within the first checklist item. The uniform logarithmic estimate is the other clause in that item. The thin-side laws and the endpoint normalization are separate requests in the same issue.",
+          "source_statement": "The first checklist item of issue 10057 expressly asks for the half-line limit with the shorter length held finite. The original issue introduces the kernel and both side lengths, and the subsequent written answer specifies trace-norm convergence of the zero-extended truncations."
+        },
+        "dependencies": "The correspondence uses the standard orthonormal-family characterization of full trace norm and the Lebesgue integral pairing. The source proof identifies the trace-class tail via its rotated rank-one integral and compares the truncations by orthogonal compression.",
+        "domains": "All distances and finite cutoffs are real. Finite intervals are open, the half-line consists of positive reals, and the operators act on the same complex Lebesgue space after restriction and zero extension.",
+        "evidence": {
+          "audit_sha256": "e8953922587276c2ba9ff5c75e2724d89ca58647358afaa70af427c8bce308c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b0594cff33c149a43ff8fb604116bb8f5d2ba05c65fa075e1d368fc773c8ed46"
+        },
+        "nonvacuity": "For any strictly positive shift and any strictly positive finite short length there are arbitrarily large cutoffs and the exact kernel is nonzero on rectangles of positive measure. The universal pairing condition fixes the represented operators.",
+        "preparer": "site-publication-2899011d95f77b8381987d739176e5ccdb4c810d",
+        "reviewer": "site-review-nClEsk8HfgPBEB5twaj4Eb7PQyL3XNzQ8B-bu5bxjl0",
+        "source_sha256": "329b811af59265be7b5a914b216efbf190c7ee1d981d1fbcef46d0d356661413",
+        "target_digest": "1c4c2924bcbd36e8997d6e00b192d2d2e7ab4221b2c4dbbdc8257d4dbe496ad0"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "2899011d95f77b8381987d739176e5ccdb4c810d",
         "sha256": "329b811af59265be7b5a914b216efbf190c7ee1d981d1fbcef46d0d356661413"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c4c2924bcbd36e8997d6e00b192d2d2e7ab4221b2c4dbbdc8257d4dbe496ad0"
     }
   }
