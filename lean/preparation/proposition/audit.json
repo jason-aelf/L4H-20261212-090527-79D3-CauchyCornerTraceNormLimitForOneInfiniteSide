@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Short length zero and truncation length equal to the short length are included by the weak inequalities.",
+      "clause": "parameters",
+      "conclusion": "Each admissible choice has its own half-line operator and a single family of finite operators satisfying the later properties together.",
+      "definitions": "The length is a real number and the direction flag chooses the output support when true and the input support when false.",
+      "dependencies": "The quantifiers in the target and the definition of the corner kernel fix one choice of orientation across the family.",
+      "hypotheses": "The shift is strictly positive and the short length is nonnegative. Finite truncations are required only at real lengths at least the short length.",
+      "nonvacuity": "Positive shifts and positive finite short lengths are allowed. For each such length there are arbitrarily large real truncation lengths.",
+      "quantifiers": "For every real parameter and finite real short length, both Boolean choices are quantified before the limiting operator and the entire truncation family.",
+      "scope_and_credit": "The original issue introduces the kernel and the two lengths in body lines one and three and explicitly asks for the fixed-short-side limit in the first checklist item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open interval of zero short length is empty and the two directional descriptions coincide at equal finite side lengths. Finite endpoints are null sets.",
+      "clause": "kernel_support_and_orientation",
+      "conclusion": "The two indicator branches implement the rectangle and its transpose on a common space with zero values outside the selected open rectangle.",
+      "definitions": "The outer indicator selects the output interval, the inner indicator selects the input interval, and the complex inverse has negative imaginary sign in its denominator.",
+      "dependencies": "The kernel formula uses complex casts of the two real coordinates, the imaginary unit and the two interval indicators on the real line.",
+      "hypotheses": "Positivity of the shift keeps the denominator nonzero. The finite long interval uses the truncation length and the other branch uses the open positive half-line.",
+      "nonvacuity": "For positive short length and larger finite long length there are coordinate pairs inside the rectangle and each choice of short side gives a genuine support.",
+      "quantifiers": "The indicated kernel is evaluated on all real coordinate pairs. One choice of short side is carried through every finite truncation and the half-line.",
+      "scope_and_credit": "The original opening paragraph specifies the signed Cauchy kernel. Model and Dilation and transpose in the reply give zero extension and both orientations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero extension assigns zero at finite endpoints. The support is empty when the short length is zero and the integral pairing then vanishes for all test vectors.",
+      "clause": "hilbert_space_and_pairing",
+      "conclusion": "The bounded complex-linear endomorphism represents precisely the zero-extended integral operator on the common Hilbert space.",
+      "definitions": "The iterated Lebesgue integral tests the kernel output against the conjugate of the output test vector, in the second slot convention of the complex inner product.",
+      "dependencies": "The ambient space uses Lebesgue volume on the real line. The kernel estimate in the reply controls the iterated integrals through square integrability.",
+      "hypotheses": "The positive shift, finite short side and nonnegative support coordinates ensure square integrability of the zero-extended kernel for each allowed long interval.",
+      "nonvacuity": "The square-integrable kernel gives a bounded operator and makes the iterated pairing meaningful. Equality against every test vector determines the operator.",
+      "quantifiers": "Kernel representation is required for all pairs of inputs and test vectors in complex Lebesgue square-integrable functions on the real line.",
+      "scope_and_credit": "The common Hilbert space and inner-product convention are explicit in the reply’s Model section. Its square-integrability and kernel identification arguments are in the proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty pair of families contributes zero and makes the set nonempty. The zero operator therefore has full trace norm zero.",
+      "clause": "full_trace_norm",
+      "conclusion": "The two independently varying orthonormal families give the standard variational characterization of the sum of singular values on a Hilbert space.",
+      "definitions": "The supremum of the finite sums of absolute pairing values is the full trace norm on the class of operators for which those sums are bounded above.",
+      "dependencies": "The definition uses the inner product of the common complex Hilbert space. The equality of this variational trace norm and the singular-value norm is the standard Hilbert-space characterization.",
+      "hypotheses": "The proposition asserts trace-class membership before using the real-valued supremum for the half-line operator, admissible finite operators and their differences.",
+      "nonvacuity": "Testing arbitrary finite orthonormal families captures sums of leading singular values. Rank-one operators already give nonzero values on appropriate unit vectors.",
+      "quantifiers": "The set ranges over every natural number of test pairs and over independently chosen orthonormal input and output families of that common finite size.",
+      "scope_and_credit": "The reply defines the full sum of singular values in its Model section. The variational expression is the Lean encoding of that same norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-length short side gives the zero trace-class operator. The other side is the entire open positive half-line, with its finite endpoint excluded.",
+      "clause": "half_line_trace_class",
+      "conclusion": "The operator representing that zero-extended half-line kernel lies in the trace class in the common Hilbert space.",
+      "definitions": "The none branch denotes the open positive half-line for the longer interval, and the short interval is the fixed real-length open interval.",
+      "dependencies": "The rotated integral with tail threshold zero yields trace-class membership and identifies the kernel by testing on a dense class.",
+      "hypotheses": "Only the shift positivity and finite nonnegative short length are needed. The representation uses the same direction as the finite truncations.",
+      "nonvacuity": "The written proof constructs the operator via an integrable trace-class rank-one representation, including the case of an unbounded long side.",
+      "quantifiers": "For every admissible positive shift, fixed finite short length and orientation there is a limiting operator with representation and trace-class membership.",
+      "scope_and_credit": "This is the half-line case in the first checklist item. The Rotated integral and the longer interval section of the reply supplies the membership and kernel proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite kernel at equal side lengths is the square kernel. At short length zero the finite corner and its tail vanish.",
+      "clause": "finite_truncations_and_trace_class_difference",
+      "conclusion": "Each admissible finite operator represents the truncated kernel and is trace class, as is its difference from the half-line operator.",
+      "definitions": "The finite branch uses the open interval ending at the truncation length. Subtraction is performed between operators on the same Hilbert space.",
+      "dependencies": "The finite-corner case of the rotated integral supplies membership, and the tail integral supplies membership for the zero-extended difference.",
+      "hypotheses": "The cutoff length is at least the fixed short length and keeps the same orientation as the half-line operator.",
+      "nonvacuity": "The finite family contains the square and all larger cutoffs. Below the short length the family can be extended arbitrarily because the claims use only the large-cutoff range.",
+      "quantifiers": "One family of operators is chosen for all real truncation lengths, and each length at least the short length is covered.",
+      "scope_and_credit": "These are the well-defined trace-class operands of the independently asked half-line limit. The reply proves them in the rotated-integral section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The difference is identically zero on the admissible range when the short side has length zero. Values below the short length do not affect the at-top limit.",
+      "clause": "difference_convergence",
+      "conclusion": "The full trace norm of the half-line operator minus its finite truncation tends to zero, giving convergence in the trace-class norm.",
+      "definitions": "The cutoff tends to positive infinity along the real at-top filter and the norm of the operator difference converges in the real neighborhood filter of zero.",
+      "dependencies": "The written proof identifies the difference with the tail kernel and estimates its norm by the square root of pi times the short length divided by the sum of shift and cutoff.",
+      "hypotheses": "All sufficiently large cutoffs satisfy the lower bound by the short length, so the result uses only the kernels identified in the preceding clause.",
+      "nonvacuity": "For fixed positive short length and positive shift the quantitative tail bound depends on the actual cutoff and tends to zero as it grows.",
+      "quantifiers": "The norm of the difference is a function of the real cutoff length, with the shift, short length, orientation and operators fixed before taking the limit.",
+      "scope_and_credit": "The final paragraph of The square and compression explicitly states fixed-short-side trace-norm convergence and refers back to the tail bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal truncations give equality. Zero short length also gives equality, so the source wording increase to has the weak monotonic interpretation.",
+      "clause": "norm_monotonicity",
+      "conclusion": "The smaller cutoff has trace norm at most that of the larger cutoff, giving nondecreasing dependence on truncation length.",
+      "definitions": "Each side is the full trace norm of the corresponding finite zero-extended corner. The smaller operator is obtained by an orthogonal interval projection.",
+      "dependencies": "Compression multiplies on the input side or the output side according to orientation, and multiplication by an orthogonal projection contracts the full trace norm.",
+      "hypotheses": "Throughout the comparison the shift, short length and the orientation of the variable interval are fixed.",
+      "nonvacuity": "All pairs of distinct admissible cutoffs are covered, including the square compared with any larger rectangle of the same orientation.",
+      "quantifiers": "The inequality is required for every ordered pair of real truncation lengths whose smaller member is at least the fixed short length.",
+      "scope_and_credit": "The written proof derives precisely this comparison for nested intervals in the final paragraph of The square and compression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero short length the scalar limit is zero. The lower bound on the cutoff is eventually satisfied for every finite short length.",
+      "clause": "norm_limit",
+      "conclusion": "The nondecreasing finite trace norms tend to the full trace norm of the corresponding half-line corner.",
+      "definitions": "The limiting scalar is the full trace norm of the half-line operator. Convergence uses the real neighborhood filter of that scalar.",
+      "dependencies": "The reverse triangle inequality bounds the absolute difference of the norms by the trace norm of the operator difference, already known to tend to zero.",
+      "hypotheses": "The operators and their differences are trace class for all sufficiently large finite lengths, so the trace-norm triangle inequality applies there.",
+      "nonvacuity": "For positive short length the statement identifies the finite norms’ limit with a specific operator norm fixed by the half-line kernel.",
+      "quantifiers": "The scalar function of the real cutoff length is taken at positive infinity for every fixed admissible shift, short length and orientation.",
+      "scope_and_credit": "The final sentence of the reply’s compression paragraph states convergence of the increasing norms to the limiting corner norm.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1da9eab891976643324a3a894ba3d2f5e03515da6c05b078fd3d61f080d70b8",
+  "repository": "lean4human/L4H-20261212-090527-79D3-CauchyCornerTraceNormLimitForOneInfiniteSide",
+  "reviewer_operation": "site-review-O_uKrSqfqMD3fq9J9HYSADPDzZVgj9NtDxYx04J0yAU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first checklist item explicitly asks for the half-line limit at fixed finite short length. The opening paragraphs and the reply’s Model section fix the signed kernel, common space and trace norm. The reply’s rotated integral and compression paragraphs specify both orientations, trace-class membership of the corner and tail, convergence in trace norm and monotone convergence of the finite norms. The clauses account for each of these obligations. The other explicitly asked estimates in the same thread have distinct coordinates.",
+  "source_digest": "ba4afca262e704b168e897970b2d07a4c759f5e7315dd4abf1cf337ed6b6f0e2",
+  "target_id": "proposition"
+}
