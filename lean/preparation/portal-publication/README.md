@@ -28,7 +28,7 @@ Location: First checklist item, the half-line limit with the shorter side fixed.
 
 loning supplied the subsequent written proof in the same issue thread. The rotated integral and the longer interval, followed by the final paragraph of The square and compression. The estimate on a tail starting at the truncation gives convergence in trace norm. loning 在同一议题的后续评论中给出了书面证明。旋转积分与长区间一节，以及方形与压缩一节的末段。从截断点起的尾项估计给出迹范数收敛。
 
-Previous manuscript commit: `2899011d95f77b8381987d739176e5ccdb4c810d`
+Previous manuscript commit: `03ad9d068f9d63d56bc7ab51977a85d542221902`
 
 ## 中文题面
 

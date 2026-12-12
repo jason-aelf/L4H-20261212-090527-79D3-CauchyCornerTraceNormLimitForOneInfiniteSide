@@ -1,7 +1,7 @@
 import Mathlib
 
 open MeasureTheory Set Filter
-open scoped BigOperators ENNReal
+open scoped BigOperators ENNReal Topology
 
 noncomputable abbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)
 
