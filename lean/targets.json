@@ -31,11 +31,11 @@
         "locator": "First checklist item, the half-line limit with the shorter side fixed. 核对清单第一项，固定短边的半直线极限。",
         "path": "README.md",
         "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The rotated integral and the longer interval, followed by the final paragraph of The square and compression. The estimate on a tail starting at the truncation gives convergence in trace norm. loning 在同一议题的后续评论中给出了书面证明。旋转积分与长区间一节，以及方形与压缩一节的末段。从截断点起的尾项估计给出迹范数收敛。",
-        "revision": "03ad9d068f9d63d56bc7ab51977a85d542221902",
-        "sha256": "9c0a818242f8a97b52a9f5ea689c3d2458aba7e07e0b3b3f75061090ce9fada6"
+        "revision": "86a8bf02a075916c1ce0acb78c55d296a30bf86d",
+        "sha256": "ba4afca262e704b168e897970b2d07a4c759f5e7315dd4abf1cf337ed6b6f0e2"
       },
       "state": "preparing",
-      "target_digest": "188518a4277cfe938b32076240b2c2b36de82c5a604865e3458e6fbbd08c2ef6"
+      "target_digest": "f03e74b304b2d4ad3476151b5793bd6df229d4cdf4d0ad29958db3102c13008a"
     }
   }
 }
